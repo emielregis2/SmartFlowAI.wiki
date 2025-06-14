@@ -53,11 +53,11 @@ client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
     """
     Główna funkcja aplikacji - analiza procesu przez AI
     
-    Args:
+    Argumenty:
         title: Nazwa procesu
         description: Szczegółowy opis procesu
         
-    Returns:
+    Zwraca:
         Strukturalna analiza w formacie OCENA/PROBLEM/ROZWIĄZANIE/OSZCZĘDNOŚCI/WDROŻENIE
     """
     
@@ -99,16 +99,16 @@ client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 </code></pre>
 <h4><strong>2. Optymalizacja kosztów</strong></h4>
 <pre><code class="language-python">def get_token_count(text: str) -&gt; int:
-    """Estimate token count for cost calculation"""
-    # Rough estimation: 1 token ≈ 4 characters for Polish text
+    """Szacowanie liczby tokenów dla kalkulacji kosztów"""
+    # Przybliżone szacowanie: 1 token ≈ 4 znaki dla polskiego tekstu
     return len(text) // 4
 
 def calculate_request_cost(prompt: str, response: str) -&gt; float:
-    """Calculate approximate cost of OpenAI request"""
+    """Oblicz przybliżony koszt zapytania OpenAI"""
     
-    # GPT-4o pricing (as of 2024)
-    INPUT_COST_PER_1K = 0.005  # $0.005 per 1K input tokens
-    OUTPUT_COST_PER_1K = 0.015  # $0.015 per 1K output tokens
+    # Cennik GPT-4o (stan na 2024)
+    INPUT_COST_PER_1K = 0.005  # $0.005 za 1K tokenów wejściowych
+    OUTPUT_COST_PER_1K = 0.015  # $0.015 za 1K tokenów wyjściowych
     
     input_tokens = get_token_count(prompt)
     output_tokens = get_token_count(response)
@@ -118,14 +118,14 @@ def calculate_request_cost(prompt: str, response: str) -&gt; float:
     
     return input_cost + output_cost
 
-# Usage tracking
+# Śledzenie użycia
 def track_openai_usage(prompt: str, response: str, user_email: str):
-    """Track API usage for cost monitoring"""
+    """Śledź użycie API dla monitorowania kosztów"""
     
     cost = calculate_request_cost(prompt, response)
     tokens = get_token_count(prompt + response)
     
-    # Log usage (could be stored in database)
+    # Loguj użycie (może być zapisane w bazie danych)
     usage_log = {
         "timestamp": datetime.now().isoformat(),
         "user_email": user_email,
@@ -134,7 +134,7 @@ def track_openai_usage(prompt: str, response: str, user_email: str):
         "model": "gpt-4o"
     }
     
-    print(f"OpenAI Usage: {usage_log}")
+    print(f"Użycie OpenAI: {usage_log}")
 </code></pre>
 <h3><strong>Rate Limiting i Retry Logic</strong></h3>
 <pre><code class="language-python">import time
@@ -147,15 +147,15 @@ def openai_request_with_retry(
     base_delay: float = 1.0
 ) -&gt; Optional[str]:
     """
-    OpenAI request with exponential backoff retry logic
+    Zapytanie OpenAI z logiką ponawiania z wykładniczym opóźnieniem
     
-    Args:
-        messages: List of message dicts for ChatCompletion
-        max_retries: Maximum number of retry attempts
-        base_delay: Base delay for exponential backoff
+    Argumenty:
+        messages: Lista słowników wiadomości dla ChatCompletion
+        max_retries: Maksymalna liczba prób ponowienia
+        base_delay: Podstawowe opóźnienie dla wykładniczego backoff
         
-    Returns:
-        AI response or None if all retries failed
+    Zwraca:
+        Odpowiedź AI lub None jeśli wszystkie próby zawiodły
     """
     
     for attempt in range(max_retries + 1):
@@ -172,9 +172,9 @@ def openai_request_with_retry(
             
         except openai.error.RateLimitError:
             if attempt &lt; max_retries:
-                # Exponential backoff with jitter
+                # Wykładniczy backoff z losowym jitterem
                 delay = base_delay * (2 ** attempt) + random.uniform(0, 1)
-                st.warning(f"Rate limit exceeded. Retrying in {delay:.1f} seconds...")
+                st.warning(f"Przekroczono limit. Ponowna próba za {delay:.1f} sekund...")
                 time.sleep(delay)
             else:
                 st.error("❌ Przekroczono limit zapytań OpenAI. Spróbuj ponownie później.")
@@ -199,7 +199,7 @@ def openai_request_with_retry(
         self.errors_count = 0
     
     def log_request(self, prompt: str, response: str, success: bool):
-        """Log OpenAI API request for monitoring"""
+        """Loguj zapytanie OpenAI API dla monitorowania"""
         
         self.requests_count += 1
         
@@ -213,7 +213,7 @@ def openai_request_with_retry(
             self.errors_count += 1
     
     def get_stats(self) -&gt; dict:
-        """Get current usage statistics"""
+        """Pobierz aktualne statystyki użycia"""
         
         return {
             "total_requests": self.requests_count,
@@ -224,7 +224,7 @@ def openai_request_with_retry(
             "avg_tokens_per_request": self.total_tokens / (self.requests_count - self.errors_count) if (self.requests_count - self.errors_count) &gt; 0 else 0
         }
 
-# Global monitor instance
+# Globalna instancja monitora
 openai_monitor = OpenAIMonitor()
 </code></pre>
 <hr>
@@ -253,7 +253,7 @@ def init_supabase() -&gt; Client:
 supabase = init_supabase()
 </code></pre>
 <h3><strong>Schema bazy danych</strong></h3>
-<pre><code class="language-sql">-- Main processes table
+<pre><code class="language-sql">-- Główna tabela procesów
 CREATE TABLE processes (
     id BIGSERIAL PRIMARY KEY,
     user_email TEXT NOT NULL,
@@ -264,34 +264,34 @@ CREATE TABLE processes (
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Indexes for performance
+-- Indeksy dla wydajności
 CREATE INDEX idx_processes_user_email ON processes(user_email);
 CREATE INDEX idx_processes_created_at ON processes(created_at DESC);
 
 -- Row Level Security
 ALTER TABLE processes ENABLE ROW LEVEL SECURITY;
 
--- RLS Policies
-CREATE POLICY "Users can view own processes" ON processes
+-- Polityki RLS
+CREATE POLICY "Użytkownicy widzą własne procesy" ON processes
     FOR SELECT USING (auth.email() = user_email);
 
-CREATE POLICY "Users can insert own processes" ON processes
+CREATE POLICY "Użytkownicy dodają własne procesy" ON processes
     FOR INSERT WITH CHECK (auth.email() = user_email);
 
-CREATE POLICY "Users can update own processes" ON processes
+CREATE POLICY "Użytkownicy edytują własne procesy" ON processes
     FOR UPDATE USING (auth.email() = user_email);
 
-CREATE POLICY "Users can delete own processes" ON processes
+CREATE POLICY "Użytkownicy usuwają własne procesy" ON processes
     FOR DELETE USING (auth.email() = user_email);
 
--- Trigger for updated_at
+-- Trigger dla updated_at
 CREATE OR REPLACE FUNCTION update_updated_at_column()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER AS $
 BEGIN
     NEW.updated_at = NOW();
     RETURN NEW;
 END;
-$$ language 'plpgsql';
+$ language 'plpgsql';
 
 CREATE TRIGGER update_processes_updated_at 
     BEFORE UPDATE ON processes 
@@ -301,15 +301,15 @@ CREATE TRIGGER update_processes_updated_at
 <h4><strong>1. Create Process</strong></h4>
 <pre><code class="language-python">def create_process(title: str, description: str, user_email: str) -&gt; Optional[dict]:
     """
-    Create new process in database
+    Utwórz nowy proces w bazie danych
     
-    Args:
-        title: Process name
-        description: Process description
-        user_email: User's email from authentication
+    Argumenty:
+        title: Nazwa procesu
+        description: Opis procesu
+        user_email: Email użytkownika z autentykacji
         
-    Returns:
-        Created process dict or None if failed
+    Zwraca:
+        Słownik utworzonego procesu lub None w przypadku błędu
     """
     
     try:
@@ -334,14 +334,14 @@ CREATE TRIGGER update_processes_updated_at
 <h4><strong>2. Read Processes</strong></h4>
 <pre><code class="language-python">def get_user_processes(user_email: str, limit: int = 50) -&gt; list:
     """
-    Get all processes for specific user
+    Pobierz wszystkie procesy dla określonego użytkownika
     
-    Args:
-        user_email: User's email
-        limit: Maximum number of processes to return
+    Argumenty:
+        user_email: Email użytkownika
+        limit: Maksymalna liczba procesów do zwrócenia
         
-    Returns:
-        List of process dictionaries
+    Zwraca:
+        Lista słowników procesów
     """
     
     try:
@@ -452,14 +452,14 @@ def update_process_title_description(
 <h4><strong>1. Login</strong></h4>
 <pre><code class="language-python">def login_user(email: str, password: str) -&gt; bool:
     """
-    Authenticate user with Supabase Auth
+    Uwierzytelnij użytkownika z Supabase Auth
     
-    Args:
-        email: User's email
-        password: User's password
+    Argumenty:
+        email: Email użytkownika
+        password: Hasło użytkownika
         
-    Returns:
-        True if successful, False otherwise
+    Zwraca:
+        True w przypadku sukcesu, False w przeciwnym razie
     """
     
     try:
@@ -469,7 +469,7 @@ def update_process_title_description(
         })
         
         if response.user:
-            # Store user in session state
+            # Zapisz użytkownika w session state
             st.session_state.user = response.user
             st.session_state.authenticated = True
             st.session_state.user_email = response.user.email
@@ -487,14 +487,14 @@ def update_process_title_description(
 <h4><strong>2. Registration</strong></h4>
 <pre><code class="language-python">def register_user(email: str, password: str) -&gt; bool:
     """
-    Register new user with Supabase Auth
+    Zarejestruj nowego użytkownika z Supabase Auth
     
-    Args:
-        email: User's email
-        password: User's password
+    Argumenty:
+        email: Email użytkownika
+        password: Hasło użytkownika
         
-    Returns:
-        True if successful, False otherwise
+    Zwraca:
+        True w przypadku sukcesu, False w przeciwnym razie
     """
     
     try:
@@ -537,17 +537,17 @@ def update_process_title_description(
     """Get user's usage statistics"""
     
     try:
-        # Total processes count
+        # Całkowita liczba procesów
         total_result = supabase.table("processes").select(
             "id", count="exact"
         ).eq("user_email", user_email).execute()
         
-        # Processes with analysis
+        # Procesy z analizą
         analyzed_result = supabase.table("processes").select(
             "id", count="exact"
         ).eq("user_email", user_email).not_.is_("ai_analysis", "null").execute()
         
-        # Recent processes (last 30 days)
+        # Ostatnie procesy (ostatnie 30 dni)
         thirty_days_ago = (datetime.now() - timedelta(days=30)).isoformat()
         recent_result = supabase.table("processes").select(
             "id", count="exact"
@@ -575,15 +575,15 @@ def update_process_title_description(
 <ul>
 <li><strong>Framework:</strong> Streamlit 1.28+</li>
 <li><strong>Deployment:</strong> Streamlit Cloud</li>
-<li><strong>WebSocket:</strong> Auto-reconnection</li>
-<li><strong>Session State:</strong> Server-side state management</li>
+<li><strong>WebSocket:</strong> Automatyczne ponowne łączenie</li>
+<li><strong>Session State:</strong> Zarządzanie stanem po stronie serwera</li>
 </ul>
-<h3><strong>Core Components API</strong></h3>
-<h4><strong>1. Session State Management</strong></h4>
+<h3><strong>Główne komponenty API</strong></h3>
+<h4><strong>1. Zarządzanie Session State</strong></h4>
 <pre><code class="language-python">def init_session_state():
-    """Initialize all session state variables"""
+    """Inicjalizuj wszystkie zmienne session state"""
     
-    # Authentication state
+    # Stan autentykacji
     if 'authenticated' not in st.session_state:
         st.session_state.authenticated = False
     if 'user' not in st.session_state:
@@ -591,7 +591,7 @@ def update_process_title_description(
     if 'user_email' not in st.session_state:
         st.session_state.user_email = None
     
-    # Application state
+    # Stan aplikacji
     if 'processes' not in st.session_state:
         st.session_state.processes = []
     if 'current_process' not in st.session_state:
@@ -600,14 +600,14 @@ def update_process_title_description(
         st.session_state.analysis_in_progress = False
 
 def clear_session_state():
-    """Clear all session state (for logout)"""
+    """Wyczyść cały session state (dla wylogowania)"""
     
     for key in st.session_state.keys():
         del st.session_state[key]
 </code></pre>
-<h4><strong>2. UI Components</strong></h4>
+<h4><strong>2. Komponenty UI</strong></h4>
 <pre><code class="language-python">def render_header():
-    """Render application header"""
+    """Renderuj nagłówek aplikacji"""
     
     st.set_page_config(
         page_title="SmartFlowAI",
@@ -619,14 +619,14 @@ def clear_session_state():
     st.title("🤖 SmartFlowAI")
     st.markdown("*Analizuj procesy biznesowe przez AI i otrzymuj konkretne rekomendacje automatyzacji*")
     
-    # User info in sidebar
+    # Informacje o użytkowniku w sidebarze
     if st.session_state.authenticated:
         st.sidebar.success(f"Zalogowany: {st.session_state.user_email}")
         if st.sidebar.button("🚪 Wyloguj"):
             logout_user()
 
 def render_process_form():
-    """Render process creation form"""
+    """Renderuj formularz tworzenia procesu"""
     
     with st.form("process_form", clear_on_submit=True):
         st.subheader("📝 Dodaj nowy proces")
@@ -664,7 +664,7 @@ def render_process_form():
     return None, None
 
 def render_process_list():
-    """Render list of user's processes"""
+    """Renderuj listę procesów użytkownika"""
     
     processes = get_user_processes(st.session_state.user_email)
     
@@ -694,14 +694,14 @@ def render_process_list():
                     if delete_process(process['id'], st.session_state.user_email):
                         st.rerun()
             
-            # Show analysis if available
+            # Pokaż analizę jeśli dostępna
             if process['ai_analysis']:
                 st.markdown("### 🤖 Analiza AI:")
                 st.markdown(process['ai_analysis'])
 </code></pre>
-<h4><strong>3. Progress and Loading States</strong></h4>
+<h4><strong>3. Postęp i stany ładowania</strong></h4>
 <pre><code class="language-python">def show_analysis_progress():
-    """Show progress bar during AI analysis"""
+    """Pokaż pasek postępu podczas analizy AI"""
     
     progress_bar = st.progress(0)
     status_text = st.empty()
@@ -716,18 +716,18 @@ def render_process_list():
     for i, step in enumerate(steps):
         status_text.text(step)
         progress_bar.progress((i + 1) / len(steps))
-        time.sleep(0.5)  # Simulate processing time
+        time.sleep(0.5)  # Symulacja czasu przetwarzania
     
     progress_bar.empty()
     status_text.empty()
 
-@st.cache_data(ttl=300)  # Cache for 5 minutes
+@st.cache_data(ttl=300)  # Cache na 5 minut
 def load_process_data(user_email: str):
-    """Cached function to load user processes"""
+    """Funkcja z cache do ładowania procesów użytkownika"""
     return get_user_processes(user_email)
 
 def handle_long_running_task(task_func, *args, **kwargs):
-    """Handle long-running tasks with proper UI feedback"""
+    """Obsługa długotrwałych zadań z odpowiednim UI feedback"""
     
     with st.spinner("🔄 Przetwarzanie..."):
         try:
@@ -737,18 +737,18 @@ def handle_long_running_task(task_func, *args, **kwargs):
             st.error(f"❌ Błąd: {str(e)}")
             return None
 </code></pre>
-<h3><strong>Custom CSS Styling</strong></h3>
+<h3><strong>Niestandardowe style CSS</strong></h3>
 <pre><code class="language-python">def apply_custom_styling():
-    """Apply custom CSS styling to the app"""
+    """Zastosuj niestandardowe style CSS do aplikacji"""
     
     st.markdown("""
     &lt;style&gt;
-    /* Main app styling */
+    /* Główne style aplikacji */
     .main {
         padding-top: 2rem;
     }
     
-    /* Process cards styling */
+    /* Style kart procesów */
     .process-card {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         padding: 1rem;
@@ -757,7 +757,7 @@ def handle_long_running_task(task_func, *args, **kwargs):
         color: white;
     }
     
-    /* AI Analysis styling */
+    /* Style analizy AI */
     .ai-analysis {
         background-color: #f0f2f6;
         padding: 1rem;
@@ -766,7 +766,7 @@ def handle_long_running_task(task_func, *args, **kwargs):
         margin: 1rem 0;
     }
     
-    /* Success message styling */
+    /* Style wiadomości sukcesu */
     .success-msg {
         background-color: #d4edda;
         color: #155724;
@@ -775,7 +775,7 @@ def handle_long_running_task(task_func, *args, **kwargs):
         border: 1px solid #c3e6cb;
     }
     
-    /* Error message styling */
+    /* Style wiadomości błędu */
     .error-msg {
         background-color: #f8d7da;
         color: #721c24;
@@ -784,12 +784,12 @@ def handle_long_running_task(task_func, *args, **kwargs):
         border: 1px solid #f5c6cb;
     }
     
-    /* Hide Streamlit default elements */
+    /* Ukryj domyślne elementy Streamlit */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
     
-    /* Custom button styling */
+    /* Niestandardowe style przycisków */
     .stButton &gt; button {
         background: linear-gradient(90deg, #0066cc, #0052a3);
         color: white;
@@ -808,13 +808,13 @@ def handle_long_running_task(task_func, *args, **kwargs):
     """, unsafe_allow_html=True)
 </code></pre>
 <hr>
-<h2>4. 📊 API Performance Monitoring</h2>
-<h3><strong>Response Time Tracking</strong></h3>
+<h2>4. 📊 Monitorowanie wydajności API</h2>
+<h3><strong>Śledzenie czasu odpowiedzi</strong></h3>
 <pre><code class="language-python">import time
 from functools import wraps
 
 def track_api_performance(api_name: str):
-    """Decorator to track API call performance"""
+    """Dekorator do śledzenia wydajności wywołań API"""
     
     def decorator(func):
         @wraps(func)
@@ -832,7 +832,7 @@ def track_api_performance(api_name: str):
                 end_time = time.time()
                 duration = end_time - start_time
                 
-                # Log performance metrics
+                # Loguj metryki wydajności
                 log_api_performance(api_name, duration, success)
             
             return result
@@ -840,7 +840,7 @@ def track_api_performance(api_name: str):
     return decorator
 
 def log_api_performance(api_name: str, duration: float, success: bool):
-    """Log API performance metrics"""
+    """Loguj metryki wydajności API"""
     
     metrics = {
         "api_name": api_name,
@@ -849,10 +849,10 @@ def log_api_performance(api_name: str, duration: float, success: bool):
         "timestamp": datetime.now().isoformat()
     }
     
-    # Could be sent to monitoring service
-    print(f"API Performance: {metrics}")
+    # Może być wysłane do serwisu monitorowania
+    print(f"Wydajność API: {metrics}")
 
-# Usage examples
+# Przykłady użycia
 @track_api_performance("openai")
 def analyze_process_tracked(title: str, description: str) -&gt; str:
     return analyze_process_with_ai(title, description)
@@ -861,9 +861,9 @@ def analyze_process_tracked(title: str, description: str) -&gt; str:
 def create_process_tracked(title: str, description: str, user_email: str) -&gt; dict:
     return create_process(title, description, user_email)
 </code></pre>
-<h3><strong>Health Check Endpoints</strong></h3>
+<h3><strong>Endpointy sprawdzania zdrowia</strong></h3>
 <pre><code class="language-python">def check_all_apis_health() -&gt; dict:
-    """Check health status of all external APIs"""
+    """Sprawdź stan zdrowia wszystkich zewnętrznych API"""
     
     health_status = {
         "openai": check_openai_health(),
@@ -871,65 +871,65 @@ def create_process_tracked(title: str, description: str, user_email: str) -&gt; 
         "overall": "healthy"
     }
     
-    # Determine overall health
+    # Określ ogólny stan zdrowia
     if not all(health_status[api] for api in ["openai", "supabase"]):
         health_status["overall"] = "degraded"
     
     return health_status
 
 def check_openai_health() -&gt; bool:
-    """Quick health check for OpenAI API"""
+    """Szybkie sprawdzenie zdrowia OpenAI API"""
     
     try:
-        # Simple model list request (fast and cheap)
+        # Proste zapytanie o listę modeli (szybkie i tanie)
         openai.Model.list()
         return True
     except Exception:
         return False
 
 def check_supabase_health() -&gt; bool:
-    """Quick health check for Supabase"""
+    """Szybkie sprawdzenie zdrowia Supabase"""
     
     try:
-        # Simple query to check database connectivity
+        # Proste zapytanie do sprawdzenia połączenia z bazą
         result = supabase.table("processes").select("id").limit(1).execute()
         return True
     except Exception:
         return False
 
 def render_health_dashboard():
-    """Render API health dashboard in Streamlit"""
+    """Renderuj dashboard zdrowia API w Streamlit"""
     
-    if st.button("🔍 Check API Health"):
+    if st.button("🔍 Sprawdź stan API"):
         health = check_all_apis_health()
         
         col1, col2, col3 = st.columns(3)
         
         with col1:
-            status = "✅ Healthy" if health["openai"] else "❌ Error"
+            status = "✅ Zdrowe" if health["openai"] else "❌ Błąd"
             st.metric("OpenAI API", status)
         
         with col2:
-            status = "✅ Healthy" if health["supabase"] else "❌ Error"
+            status = "✅ Zdrowe" if health["supabase"] else "❌ Błąd"
             st.metric("Supabase API", status)
         
         with col3:
             overall_status = {
-                "healthy": "✅ All Systems Operational",
-                "degraded": "⚠️ Some Issues Detected"
+                "healthy": "✅ Wszystkie systemy działają",
+                "degraded": "⚠️ Wykryto problemy"
             }
-            st.metric("Overall Status", overall_status[health["overall"]])
+            st.metric("Stan ogólny", overall_status[health["overall"]])
 </code></pre>
 <hr>
-<h2>5. 🔒 Security i Best Practices</h2>
-<h3><strong>API Key Management</strong></h3>
+<h2>5. 🔒 Bezpieczeństwo i najlepsze praktyki</h2>
+<h3><strong>Zarządzanie kluczami API</strong></h3>
 <pre><code class="language-python">def validate_api_configuration():
-    """Validate that all required API keys are present and valid"""
+    """Sprawdź, czy wszystkie wymagane klucze API są obecne i prawidłowe"""
     
     required_secrets = {
-        "SUPABASE_URL": "Supabase project URL",
-        "SUPABASE_ANON_KEY": "Supabase anonymous key",
-        "OPENAI_API_KEY": "OpenAI API key"
+        "SUPABASE_URL": "URL projektu Supabase",
+        "SUPABASE_ANON_KEY": "Klucz anonimowy Supabase",
+        "OPENAI_API_KEY": "Klucz API OpenAI"
     }
     
     missing_secrets = []
@@ -942,22 +942,22 @@ def render_health_dashboard():
         st.error(f"❌ Brakujące zmienne środowiskowe:\n" + "\n".join(missing_secrets))
         st.stop()
     
-    # Validate OpenAI key format
+    # Walidacja formatu klucza OpenAI
     openai_key = st.secrets["OPENAI_API_KEY"]
     if not openai_key.startswith("sk-"):
         st.error("❌ Nieprawidłowy format klucza OpenAI API")
         st.stop()
     
-    # Validate Supabase URL format
+    # Walidacja formatu URL Supabase
     supabase_url = st.secrets["SUPABASE_URL"]
     if not supabase_url.startswith("https://") or ".supabase.co" not in supabase_url:
         st.error("❌ Nieprawidłowy format URL Supabase")
         st.stop()
 
-# Call validation on app startup
+# Wywołaj walidację przy starcie aplikacji
 validate_api_configuration()
 </code></pre>
-<h3><strong>Rate Limiting</strong></h3>
+<h3><strong>Ograniczanie częstotliwości</strong></h3>
 <pre><code class="language-python">from collections import defaultdict, deque
 import time
 
@@ -968,25 +968,25 @@ class APIRateLimiter:
         self.requests = defaultdict(deque)
     
     def is_allowed(self, user_id: str) -&gt; bool:
-        """Check if user can make another API request"""
+        """Sprawdź, czy użytkownik może wykonać kolejne zapytanie API"""
         
         now = time.time()
         user_requests = self.requests[user_id]
         
-        # Remove old requests outside time window
+        # Usuń stare zapytania spoza okna czasowego
         while user_requests and user_requests[0] &lt;= now - self.time_window:
             user_requests.popleft()
         
-        # Check if under limit
+        # Sprawdź, czy nie przekroczono limitu
         if len(user_requests) &gt;= self.max_requests:
             return False
         
-        # Add current request
+        # Dodaj bieżące zapytanie
         user_requests.append(now)
         return True
     
     def get_reset_time(self, user_id: str) -&gt; int:
-        """Get seconds until rate limit resets"""
+        """Pobierz sekundy do resetu limitu częstotliwości"""
         
         user_requests = self.requests[user_id]
         if not user_requests:
@@ -997,12 +997,12 @@ class APIRateLimiter:
         
         return max(0, int(reset_time - time.time()))
 
-# Global rate limiters
-openai_rate_limiter = APIRateLimiter(max_requests=5, time_window=300)  # 5 requests per 5 minutes
-supabase_rate_limiter = APIRateLimiter(max_requests=100, time_window=60)  # 100 requests per minute
+# Globalne ograniczniki częstotliwości
+openai_rate_limiter = APIRateLimiter(max_requests=5, time_window=300)  # 5 zapytań na 5 minut
+supabase_rate_limiter = APIRateLimiter(max_requests=100, time_window=60)  # 100 zapytań na minutę
 
 def rate_limited_openai_request(user_email: str, *args, **kwargs):
-    """OpenAI request with rate limiting"""
+    """Zapytanie OpenAI z ograniczeniem częstotliwości"""
     
     if not openai_rate_limiter.is_allowed(user_email):
         reset_time = openai_rate_limiter.get_reset_time(user_email)
@@ -1012,34 +1012,34 @@ def rate_limited_openai_request(user_email: str, *args, **kwargs):
     return analyze_process_with_ai(*args, **kwargs)
 </code></pre>
 <hr>
-<h2>📈 Podsumowanie API Usage</h2>
+<h2>📈 Podsumowanie użycia API</h2>
 <h3><strong>Kluczowe metryki:</strong></h3>
 
-API | Średni czas odpowiedzi | Rate Limit | Koszt miesięczny
+API | Średni czas odpowiedzi | Limit częstotliwości | Koszt miesięczny
 -- | -- | -- | --
-OpenAI GPT-4o | 3-8 sekund | 500 req/min | $5-20
-Supabase DB | 100-300ms | 50K req/month | $0 (free tier)
-Streamlit Cloud | N/A | Unlimited | $0 (free tier)
+OpenAI GPT-4o | 3-8 sekund | 500 żądań/min | $5-20
+Supabase DB | 100-300ms | 50K żądań/miesiąc | $0 (darmowy)
+Streamlit Cloud | N/D | Bez ograniczeń | $0 (darmowy)
 
 
-<h3><strong>Best Practices implementowane:</strong></h3>
+<h3><strong>Zaimplementowane najlepsze praktyki:</strong></h3>
 <ul>
-<li>✅ <strong>Error Handling</strong>: Comprehensive try-catch dla wszystkich API calls</li>
-<li>✅ <strong>Rate Limiting</strong>: Zabezpieczenie przed przekroczeniem limitów</li>
-<li>✅ <strong>Retry Logic</strong>: Exponential backoff dla transient errors</li>
-<li>✅ <strong>Caching</strong>: Optymalizacja performance i kosztów</li>
-<li>✅ <strong>Monitoring</strong>: Tracking usage i performance metrics</li>
-<li>✅ <strong>Security</strong>: Proper API key management i validation</li>
-<li>✅ <strong>RLS</strong>: Row Level Security dla data isolation</li>
+<li>✅ <strong>Obsługa błędów</strong>: Kompleksowy try-catch dla wszystkich wywołań API</li>
+<li>✅ <strong>Ograniczanie częstotliwości</strong>: Zabezpieczenie przed przekroczeniem limitów</li>
+<li>✅ <strong>Logika ponawiania</strong>: Wykładniczy backoff dla błędów przejściowych</li>
+<li>✅ <strong>Cache'owanie</strong>: Optymalizacja wydajności i kosztów</li>
+<li>✅ <strong>Monitorowanie</strong>: Śledzenie użycia i metryk wydajności</li>
+<li>✅ <strong>Bezpieczeństwo</strong>: Właściwe zarządzanie kluczami API i walidacja</li>
+<li>✅ <strong>RLS</strong>: Row Level Security dla izolacji danych</li>
 </ul>
 <h3><strong>Przyszłe ulepszenia:</strong></h3>
 <ul>
-<li>🔄 <strong>API Gateway</strong>: Centralized API management</li>
-<li>📊 <strong>Advanced Analytics</strong>: Detailed usage analytics</li>
-<li>🔄 <strong>Load Balancing</strong>: Multiple API providers dla reliability</li>
-<li>🔒 <strong>Enhanced Security</strong>: API key rotation i advanced auth</li>
+<li>🔄 <strong>API Gateway</strong>: Scentralizowane zarządzanie API</li>
+<li>📊 <strong>Zaawansowana analityka</strong>: Szczegółowa analityka użycia</li>
+<li>🔄 <strong>Load Balancing</strong>: Wielu dostawców API dla niezawodności</li>
+<li>🔒 <strong>Ulepszone bezpieczeństwo</strong>: Rotacja kluczy API i zaawansowana autoryzacja</li>
 </ul>
 <hr>
-<p>Ta dokumentacja stanowi kompletny przewodnik po wszystkich API wykorzystywanych w SmartFlowAI, oferując zarówno praktyczne przykłady implementacji, jak i production-ready best practices.</p></body></html><!--EndFragment-->
+<p>Ta dokumentacja stanowi kompletny przewodnik po wszystkich API wykorzystywanych w SmartFlowAI, oferując zarówno praktyczne przykłady implementacji, jak i produkcyjnie gotowe najlepsze praktyki.</p></body></html><!--EndFragment-->
 </body>
 </html>
