@@ -6,7 +6,7 @@ Witaj w dokumentacji **SmartFlowAI** - aplikacji do analizy procesów biznesowyc
 
 ## 🎯 Co to jest SmartFlowAI?
 
-**SmartFlowAI** to aplikacja webowa, która analizuje procesy biznesowe przez ChatGPT-4o i generuje konkretne rekomendacje automatyzacji. Program pomaga firmom zidentyfikować wąskie gardła w procesach i zaproponować rozwiązania technologiczne.
+**SmartFlowAI** to aplikacja webowa, która analizuje procesy biznesowe przez ChatGPT-4o i generuje konkretne rekomendacje automatyzacji. Program pomaga firmom zidentyfikować wąskie gardła w procesach biznesowych i zaproponować rozwiązania technologiczne.
 
 ## 📚 Dokumentacja
 
