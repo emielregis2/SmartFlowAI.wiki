@@ -1,4 +1,4 @@
-# `<span style="color: red;">`SmartFlowAI Wiki
+`SmartFlowAI Wiki
 
 ![SmartFlowAI Logo](https://img.shields.io/badge/SmartFlowAI-Production%20Ready-green.svg)
 
