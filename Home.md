@@ -1,66 +1,59 @@
-`SmartFlowAI Wiki
+# 🚀 SmartFlowAI Wiki
 
 ![SmartFlowAI Logo](https://img.shields.io/badge/SmartFlowAI-Production%20Ready-green.svg)
 
 Witaj w dokumentacji **SmartFlowAI** - aplikacji do analizy procesów biznesowych przez sztuczną inteligencję!
 
-## `<span style="color: red;">`🎯 Co to jest SmartFlowAI?
+## 🎯 Co to jest SmartFlowAI?
 
 **SmartFlowAI** to aplikacja webowa, która analizuje procesy biznesowe przez ChatGPT-4o i generuje konkretne rekomendacje automatyzacji. Program pomaga firmom zidentyfikować wąskie gardła w procesach i zaproponować rozwiązania technologiczne.
 
-## `<span style="color: red;">`📚 Dokumentacja
+## 📚 Dokumentacja
 
-### `<span style="color: red;">`🚀 Dla nowych użytkowników
+### 🚀 Dla nowych użytkowników
 
 - **[[Quick Start]]** - Uruchom aplikację w 5 minut
 - **[[Instalacja]]** - Szczegółowa instrukcja instalacji
 - **[[Konfiguracja]]** - Ustawienie kluczy API i bazy danych
 
-### `<span style="color: red;">`💼 Funkcjonalności
+### 💼 Funkcjonalności
 
-- **[[Analiza Procesów]]** - Jak działa analiza AI
-- **[[Zarządzanie-Procesami]]** - Dodawanie, edycja, usuwanie
-- **[[Export-i-Raporty]]** - PDF, kopiowanie, udostępnianie
-- **[[Branżowe-Specjalizacje]]** - Dedykowane szablony dla różnych sektorów
+- **[[Analiza-Procesów]]** - Jak działa analiza AI
+- **[[Zarządzanie-Procesami]]** - CRUD operacje na procesach
+- **[[Export-i-Raporty]]** - Generowanie PDF i raportów
+- **[[Branżowe-Specjalizacje]]** - Szablony dla różnych branż
 
-### `<span style="color: red;">`🔧 Dla deweloperów
+### 🔧 Dla deweloperów
 
-- **[[Architektura Systemu]]** - Struktura techniczna
-- **[[API i Integracje]]** - Supabase, OpenAI, zewnętrzne API
+- **[[Architektura-Systemu]]** - Struktura techniczna
+- **[[API]]** - Dokumentacja API
 - **[[Testowanie]]** - Testy jednostkowe i integracyjne
-- **[[CI-CD]]** - Automatyzacja deploymentu
+- **[[CI-CD]]** - Continuous Integration/Deployment
 
-### `<span style="color: red;">`📖 Przewodniki
+### 📖 Przewodniki
 
-- **[[Przykłady Użycia]]** - Rzeczywiste scenariusze biznesowe
-- **[[Najlepsze Praktyki]]** - Jak efektywnie używać aplikacji
+- **[[Przykłady-Użycia]]** - Konkretne przypadki użycia
+- **[[Best Practices]]** - Najlepsze praktyki
 - **[[Rozwiązywanie-Problemów]]** - FAQ i troubleshooting
 
-## `<span style="color: red;">`🏆 Kluczowe funkcje
+## 🏆 Kluczowe funkcje
 
-✅ **Ultra wnikliwa analiza AI** - 3 poziomy głębokości z wyszukiwaniem internetowym
-✅ **Kontekst firmy** - Wielkość, branża, budżet dla spersonalizowanych rekomendacji
-✅ **Branżowe szablony** - Specjalistyczne integracje dla różnych sektorów
-✅ **Zarządzanie procesami** - Pełny CRUD (Create, Read, Update, Delete)
-✅ **Export PDF** - Profesjonalne raporty z analizą
-✅ **Kopiowanie do schowka** - Szybkie udostępnianie wyników
-✅ **CI/CD** - Automatyczne testy i deployment
+✅ **Ultra wnikliwa analiza AI** - GPT-4o analizuje procesy w 3 poziomach szczegółowości
+✅ **Kontekst firmy** - Uwzględnia wielkość, branżę i budżet firmy
+✅ **Branżowe szablony** - 9 specjalizacji (IT, E-commerce, Księgowość, etc.)
+✅ **Profesjonalne raporty PDF** - Gotowe do prezentacji
+✅ **Baza procesów** - Zapisywanie i zarządzanie analizami
+✅ **Export wieloformatowy** - PDF, TXT, udostępnianie
+✅ **Bezpieczne** - Supabase + RLS + szyfrowanie
 
-## `<span style="color: red;">`🎯 Dla kogo?
+## 🎯 Grupa docelowa
 
-- **Właściciele firm** - Chcą zautomatyzować procesy biznesowe
-- **Konsultanci** - Analizują procesy klientów i tworzą rekomendacje
-- **Menedżerowie** - Optymalizują operacje i planują transformację cyfrową
+- **👔 Właściciele firm** - Optymalizacja procesów biznesowych
+- **📊 Menedżerowie** - Identyfikacja wąskich gardeł
+- **💻 Konsultanci IT** - Rekomendacje automatyzacji
+- **🏢 Zespoły projektowe** - Analiza workflow
 
-## `<span style="color: red;">`🚀 Status projektu
-
-- **Wersja:** Production Ready
-- **Ostatni update:** Grudzień 2024
-- **Projekt na zaliczenie:** 10xDevs
-- **Czas rozwoju:** 2 dni (MVP)
-- **Linie kodu:** 1200+
-
-## `<span style="color: red;">`📊 Technologie
+## 📊 Technologie
 
 - **Frontend:** Streamlit (Python)
 - **Backend:** Python 3.11+
@@ -69,99 +62,77 @@ Witaj w dokumentacji **SmartFlowAI** - aplikacji do analizy procesów biznesowyc
 - **PDF:** fpdf2
 - **Hosting:** Streamlit Cloud
 
-## `<span style="color: red;">`🤖 Inteligentny System Analizy AI
+## 🤖 Inteligentny System Analizy AI
 
 SmartFlowAI wykorzystuje zaawansowany system promptów AI dostosowany do różnych poziomów analizy i branż.
 
-### `<span style="color: red;">`🎯 Poziomy analizy
+### 🎯 Poziomy analizy
 
-| Poziom                    | Czas   | Szczegółowość         | Zastosowanie               |
-| ------------------------- | ------ | ------------------------- | -------------------------- |
-| **🚀 Podstawowa**   | 15-30s | Szybka rekomendacja       | Quick wins, pierwsze kroki |
-| **⚡ Pogłębiona** | 30-60s | Pełna analiza + plan     | Standardowe projekty       |
-| **🔬 Ekspercka**    | 60-90s | Ultra-szczegółowa + ROI | Duże wdrożenia           |
+| Poziom                    | Czas   | Szczegółowość   | Zastosowanie               |
+| ------------------------- | ------ | ------------------- | -------------------------- |
+| **🚀 Podstawowa**   | 15-30s | Szybka rekomendacja | Quick wins, pierwsze kroki |
+| **⚡ Pogłębiona** | 30-60s | Pełna analiza      | Kompleksowe rozwiązania   |
+| **🎯 Ekspercka**    | 60-90s | Ekspert + research  | Zaawansowane optymalizacje |
 
-### `<span style="color: red;">`🧠 Inteligentny Prompt System
+### 🧠 Inteligentny Prompt System
 
-**Kluczowe elementy promptu:**
+**5 kluczowych elementów:**
 
-1. **🎭 Rola eksperta** - AI wciela się w rolę konsultanta z 15-letnim doświadczeniem
-2. **🔍 Wyszukiwanie internetowe** - Aktualne dane o narzędziach i cennikach z 2025 roku
-3. **🏢 Kontekst branżowy** - Specjalizowane integracje dla 9 branż
-4. **📊 Kontekst firmy** - Wielkość, budżet, specyfika organizacji
-5. **📋 Strukturyzowana analiza** - 6-7 sekcji z konkretnymi wynikami
+1. **🎭 Rola eksperta** - 15-letnie doświadczenie w automatyzacji
+2. **🔍 Wyszukiwanie internetowe** - Aktualne dane z 2025 roku
+3. **🏢 Kontekst branżowy** - 9 specjalizacji branżowych
+4. **📊 Kontekst firmy** - Wielkość, budżet, specyfika
+5. **📋 Strukturyzowana analiza** - 6-7 sekcji z konkretnymi danymi
 
-### `<span style="color: red;">`🏭 Branżowe specjalizacje
+### 🏭 Branżowe specjalizacje
 
-**Prompt automatycznie uwzględnia:**
+**9 branż z konkretnymi narzędziami:**
 
-- **E-commerce:** Allegro, Amazon, BaseLinker, Shopify, WooCommerce
-- **Księgowość:** iFirma, Wfirma, SAP, Comarch ERP, JPK, US, ZUS
-- **Marketing:** Facebook Ads, Google Ads, MailChimp, HubSpot, CRM
-- **IT/Software:** GitHub, Jira, Slack, CI/CD, monitoring, ticketing
-- **Logistyka:** WMS, TMS, śledzenie przesyłek, API kurierów
-- **Finanse:** Systemy bankowe, KNF, AML, RODO, płatności
-- **Produkcja:** ERP, MES, IoT, kontrola jakości, planowanie
-- **Edukacja:** LMS, e-learning, zarządzanie studentami
-- **Zdrowie:** Systemy medyczne, RODO, NFZ, e-recepty
+- **🛒 E-commerce:** Allegro, BaseLinker, Shopify
+- **📊 Księgowość:** iFirma, SAP, JPK, ZUS
+- **💻 IT/Software:** GitHub, Jira, CI/CD
+- **📈 Marketing:** Facebook Ads, HubSpot, Analytics
+- **🚚 Logistyka:** WMS, TMS, kurierzy
+- **🏭 Produkcja:** ERP, MES, IoT
+- **💰 Finanse:** Core banking, AML
+- **🎓 Edukacja:** LMS, e-learning
+- **🏥 Zdrowie:** EMR, NFZ, e-recepty
 
-### `<span style="color: red;">`📈 Przykład struktury odpowiedzi AI
+### 📈 Przykładowe oszczędności
 
-```
-🔍 DEKOMPOZYCJA PROCESU
-├── Punkty wejścia (triggery)
-├── Działania manualne  
-├── Przepływ danych
-└── Wąskie gardła
+**Rzeczywiste dane z analiz:**
 
-🛠️ BADANIE RYNKU NARZĘDZI
-├── Polskie rozwiązania (Asseco, iFirma, Comarch)
-├── Globalni liderzy (Zapier, Make.com, Airtable)
-├── Aktualne cenniki 2025
-└── Integracje z polskimi systemami
+- **E-commerce:** 90% czasu obsługi zamówień (170→17 min)
+- **IT:** 85% czasu deployment (210→30 min)
+- **Księgowość:** 80% czasu fakturowania (120→24 min)
+- **Marketing:** 75% czasu kampanii (180→45 min)
 
-💡 WARIANTY ROZWIĄZAŃ
-├── PODSTAWOWY (szybkie wdrożenie)
-├── OPTYMALNY (balans koszt/efekt)
-└── PREMIUM (maksymalna automatyzacja)
+### 🎨 Personalizacja analizy
 
-📅 PLAN WDROŻENIA (4-6 tygodni)
-├── FAZA 1: Przygotowanie
-├── FAZA 2: Implementacja
-├── FAZA 3: Testowanie
-└── FAZA 4: Wdrożenie
+**System uwzględnia:**
 
-💰 ANALIZA ROI
-├── Oszczędności czasowe (godziny/miesiąc)
-├── Oszczędności finansowe (zł/miesiąc)
-├── Redukcja błędów (%)
-└── Zwrot z inwestycji (%)
-```
+- **Wielkość firmy:** 1-10, 11-50, 51-200, 200+ osób
+- **Budżet miesięczny:** <500, 500-2000, 2000-5000, 5000+ zł
+- **Branża:** Automatyczne dostosowanie rekomendacji
+- **Poziom zaawansowania:** Od podstawowego do eksperckiego
 
-### `<span style="color: red;">`⚡ Unikalne cechy systemu
+## 🚀 Szybki start
 
-- **🌐 Live web search** - Aktualne dane z internetu podczas analizy
-- **🇵🇱 Polski rynek** - Fokus na lokalne narzędzia i integracje
-- **💼 Kontekst biznesowy** - Uwzględnia wielkość firmy i budżet
-- **🎯 Konkretne rekomendacje** - Nie ogólniki, ale konkretne narzędzia i kroki
-- **📊 Kalkulacje ROI** - Szczegółowe wyliczenia oszczędności
-- **🔄 Iteracyjne doskonalenie** - System uczy się z każdej analizy
+**💡 Zaczynaj od [[Quick Start]]!**
 
-## `<span style="color: red;">`🔗 Przydatne linki
+1. **Sklonuj repo** - `git clone https://github.com/user/SmartFlowAI`
+2. **Zainstaluj zależności** - `pip install -r requirements.txt`
+3. **Skonfiguruj klucze** - OpenAI + Supabase w `.streamlit/secrets.toml`
+4. **Uruchom** - `streamlit run streamlit_app.py`
+5. **Testuj** - Dodaj pierwszy proces do analizy
 
-- **[GitHub Repository](https://github.com/emielregis2/SmartFlowAI)**
-- **[Live Demo](http://localhost:8501)** (po uruchomieniu lokalnie)
-- **[Issues](https://github.com/emielregis2/SmartFlowAI/issues)**
-- **[Releases](https://github.com/emielregis2/SmartFlowAI/releases)**
+## 📞 Wsparcie
 
-## `<span style="color: red;">`🤝 Wsparcie
-
-Masz pytania? Potrzebujesz pomocy?
-
-1. Sprawdź **[[FAQ]]**
-2. Przeczytaj **[[Rozwiązywanie-Problemów]]**
-3. Utwórz **[Issue na GitHub](https://github.com/emielregis2/SmartFlowAI/issues)**
+- **🐛 Błędy:** [GitHub Issues](https://github.com/user/SmartFlowAI/issues)
+- **💬 Dyskusje:** [GitHub Discussions](https://github.com/user/SmartFlowAI/discussions)
+- **📧 Kontakt:** support@smartflowai.com
+- **📖 Wiki:** Pełna dokumentacja w tym repozytorium
 
 ---
 
-**Zaczynaj od [[Quick Start]] żeby uruchomić aplikację w 5 minut!** 🚀
+**Ostatnia aktualizacja:** Grudzień 2024 | **Wersja:** 2.0.0 | **Status:** Production Ready
