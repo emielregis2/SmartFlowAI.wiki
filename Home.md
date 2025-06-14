@@ -51,7 +51,7 @@ Witaj w dokumentacji **SmartFlowAI** - aplikacji do analizy procesów biznesowyc
 ## 🚀 Status projektu
 
 - **Wersja:** Production Ready
-- **Ostatni update:** Grudzień 2024
+- **Ostatni update:** 14 czerwca 2025
 - **Projekt na zaliczenie:** 10xDevs
 - **Czas rozwoju:** 2 dni (MVP)
 - **Linie kodu:** 1200+
